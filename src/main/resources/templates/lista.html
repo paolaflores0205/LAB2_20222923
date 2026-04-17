@@ -19,6 +19,14 @@
 
 <h2> Lista de mascotas</h2>
 <!--<a class="btn btn-primary mt-4 mb-4" th:href="@{'/clinicas/lista'}">Nuevo Distribuidora</a>-->
+
+<form method="get" th:action="@{'/lista'}" class="d-flex gap-2">
+    <input name="buscar" type="search" class="form-control"
+           placeholder="Buscar por nombre, especie, estado..."
+           th:value="${busquedaAnterior}">
+    <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+    <a th:href="@{'/lista'}" class="btn btn-link">Limpiar</a>
+</form>
 <table class="table table-sm">
 
     <tr><th>ID</th>

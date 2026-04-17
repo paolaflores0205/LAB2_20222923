@@ -5,6 +5,7 @@ import com.example.lab3_gtics.repository.MascotaRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -18,10 +19,19 @@ public class MascotaController {
 
 
     @GetMapping("/lista")
-    public String listarDistribuidoras(Model model){
-        List<Mascota> listaMascotas = mascotaRepository.findAll();
-        model.addAttribute("listaMascotas",listaMascotas);
-        return "/lista";
+    public String listarDistribuidoras(Model model, @RequestParam(name = "buscar", required=false) String buscar){
+        List<Mascota> listaMascotas;
+
+        if(buscar != null && !buscar.isEmpty()){
+            listaMascotas = mascotaRepository.listaFiltrosMascota(buscar);
+        }else{
+            listaMascotas = mascotaRepository.findAll();
+        }
+        model.addAttribute("listaMascotas", listaMascotas);
+        model.addAttribute("busquedaAnterior", buscar);
+        return "lista";
+
     }
+
 
 }
