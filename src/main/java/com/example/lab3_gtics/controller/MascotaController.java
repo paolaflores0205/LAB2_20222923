@@ -40,11 +40,35 @@ public class MascotaController {
         return "/newMascota";
     }
 
+    @GetMapping("/editar")
+    public String editarfrm(Model model){
+
+        return "editMascota";
+    }
+
     @PostMapping("/guardarNuevo")
     public String guardarMas(Mascota mascota){
         mascotaRepository.save(mascota);
         return "redirect:/lista";
     }
+
+    @PostMapping("/guardarCambios")
+    public String guardarNuevoEmployee(@RequestParam("nombre") String nombre,
+                                       @RequestParam("especie") String especie,
+                                       @RequestParam("raza") String raza,
+                                       @RequestParam("edad") Integer edad,
+                                       @RequestParam("nombre_dueno") String nombre_dueno,
+                                       @RequestParam("telefono") String telefono,
+                                       @RequestParam("id") Integer mascotaId){
+        mascotaRepository.actualizarEmployee(mascotaId,nombre,edad,especie,raza,telefono,nombre_dueno);
+        return "redirect:/lista";
+        /*
+        Luego de guardar, redireccionamos a la lista de transportistas
+        con redirect
+        */
+    }
+
+
 
 
 }
