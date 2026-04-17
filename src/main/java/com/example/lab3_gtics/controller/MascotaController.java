@@ -5,6 +5,7 @@ import com.example.lab3_gtics.repository.MascotaRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
@@ -31,6 +32,18 @@ public class MascotaController {
         model.addAttribute("busquedaAnterior", buscar);
         return "lista";
 
+    }
+
+    @GetMapping("/nuevo")
+    public String nuevoEmFrm(Model model){
+
+        return "/newMascota";
+    }
+
+    @PostMapping("/guardarNuevo")
+    public String guardarMas(Mascota mascota){
+        mascotaRepository.save(mascota);
+        return "redirect:/lista";
     }
 
 

@@ -18,7 +18,7 @@
 
 
 <h2> Lista de mascotas</h2>
-<!--<a class="btn btn-primary mt-4 mb-4" th:href="@{'/clinicas/lista'}">Nuevo Distribuidora</a>-->
+<a class="btn btn-primary mt-4 mb-4" th:href="@{'/nuevo'}">Nueva Mascota</a>
 
 <form method="get" th:action="@{'/lista'}" class="d-flex gap-2">
     <input name="buscar" type="search" class="form-control"
@@ -48,7 +48,8 @@
         <td th:text="${m.edad}"></td>
         <td th:text="${m.nombre_dueno}"></td>
         <td th:text="${m.telefono}"></td>
-        <td th:text="${m.estado}"></td>
+        <td th:text="${m.estado} ? 'Activo' : 'No activo'"></td>
+
         <td><a class="btn btn-primary"
                th:href="@{'/editar' + '?id=' + ${m.id}}">Editar</a></td>
         <td><a class="btn btn-primary"
